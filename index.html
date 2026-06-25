@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kulturális antropológia – szóbeli képernyő</title>
+<style>
+  :root{
+    --bg:#262626;
+    --panel:#2f2f2f;
+    --fg:#e6e6e6;
+    --muted:#9a9a9a;
+    --accent:#7fb4ff;
+    --accent-strong:#d8e8ff;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--bg);
+    color:var(--fg);
+    font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;
+    line-height:1.7;
+    font-size:19px;
+  }
+  header{
+    position:sticky;top:0;z-index:10;
+    background:var(--panel);
+    border-bottom:1px solid #3d3d3d;
+    padding:10px 16px;
+  }
+  .keys{
+    display:flex;flex-wrap:wrap;gap:8px;
+  }
+  .keys button{
+    background:#3a3a3a;
+    color:var(--fg);
+    border:1px solid #4a4a4a;
+    border-radius:8px;
+    padding:8px 12px;
+    font-size:15px;
+    cursor:pointer;
+    transition:background .12s,border-color .12s;
+    max-width:280px;
+    text-align:left;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+  }
+  .keys button:hover{background:#454545;}
+  .keys button.active{
+    background:#16385f;
+    border-color:var(--accent);
+    color:var(--accent-strong);
+  }
+  .keys button b{color:var(--accent);margin-right:6px;}
+  main{
+    max-width:860px;
+    margin:0 auto;
+    padding:28px 22px 80px;
+  }
+  h1{
+    font-size:25px;
+    color:var(--accent-strong);
+    border-bottom:1px solid #3d3d3d;
+    padding-bottom:12px;
+    margin:6px 0 22px;
+  }
+  .hint{
+    color:var(--muted);
+    font-size:17px;
+  }
+  p{margin:0 0 16px;text-align:justify;}
+  strong{color:#fff;font-weight:600;}
+  em{color:#ffd9a0;font-style:italic;}
+</style>
+</head>
+<body>
+<header>
+  <div class="keys" id="keys"></div>
+</header>
+<main>
+  <h1 id="title">Kulturális antropológia – szóbeli</h1>
+  <div id="content">
+    <p class="hint">Nyomd meg a <strong>1–8</strong> billentyűt (vagy kattints fent) a tétel szövegéhez.
+    A ← → nyilakkal lapozhatsz a tételek között.</p>
+  </div>
+</main>
+
+<script>
+const TITLES = [
+  "A kulturális antropológia fogalma és tárgya",
+  "A terepmunka és az antropológus gyakorlati feladatai",
+  "Mi a kultúra – Az akkulturáció fogalma",
+  "Nyelv és kommunikáció (Sapir–Whorf-hipotézis)",
+  "Rokonsági rendszerek",
+  "Gazdasági rendszerek",
+  "Viselet, testfestés, tetoválás, testtorzítás",
+  "Vallásantropológia (Rítus és a sámánság főbb jellemzői)"
+];
+
+const TEXTS = [];
+
+TEXTS[0] = `A kulturális antropológia az emberrel és az emberi kultúrákkal foglalkozó társadalomtudomány, amelynek elnevezése a görög anthróposz (ember) és logosz (tudomány/tan) szavakból ered. Alapvető kiindulópontja, hogy minden ember kultúrában él, amely alapjaiban határozza meg a gondolkodást, a viselkedést, a szokásokat és a társadalmi kapcsolatokat. Tárgya maga az ember mint társadalmi és kulturális lény, vizsgálódási horizontja pedig a kis létszámú vadászó-gyűjtögető hordáktól a modern ipari társadalmakig terjed. Célja a különböző emberi kultúrák működésének megértése, valamint a köztük lévő hasonlóságok és különbségek feltárása. A tudományág elutasítja a biológiai determinizmust, vagyis azt az elképzelést, hogy az emberi viselkedést genetikailag öröklött tényezők határozzák meg, mivel a viselkedés valójában kulturálisan tanult és generációról generációra száll.
+
+A diszciplína három fő alapelvre épül, melyek közül az első a holisztikus szemlélet. A holisztikus megközelítés értelmében a kultúra egy összefüggő organizmus, így egyetlen társadalmi jelenség sem érthető meg önmagában, csupán a rendszer egészének kontextusában. A második alappillér az összehasonlító módszer, amelynek során a kutatók interkulturális összevetéseket végeznek. Ez a módszer segít felismerni az emberi közösségek közös vonásait és eltéréseit, miközben saját társadalmunk működésének megértéséhez is hozzájárul. Ezt a komparatív munkát segíti a George Peter Murdock által létrehozott HRAF adatbázis is, amely mintegy négyszáz kultúra legfontosabb információit gyűjti össze.
+
+A harmadik és egyben egyik legfontosabb elv a Franz Boas által megfogalmazott kulturális relativizmus, amely szerint minden kultúra egyedi és egyenértékű. Ennek értelmében a kultúrák között nem állítható fel hierarchia, és minden társadalmat a saját belső logikája, illetve szabályrendszere alapján kell értelmezni, elkerülve az ítélkezést. A kulturális relativizmus ezáltal elutasítja a tizenkilencedik századi unilineáris evolúciós felfogást is, amely a nyugati civilizációt tekintette a fejlődés végpontjának.
+
+Az antropológia határozottan küzd az etnocentrizmus ellen, amely az a hajlam, hogy saját kultúránkat tekintjük mértékadónak, a másokét pedig lebecsüljük. Ezt az etnocentrikus attitűdöt jól tükrözi, hogy sok "primitív" nép önelnevezése egyszerűen "igazi embert" jelent, ezáltal kizárva a szomszédos népeket az emberi kategóriából. A másság elutasításának szélsőségesebb formája a xenofóbia, amely az erős "mi-tudaton" alapuló idegenellenességet és a kiszámíthatatlan ismeretlentől való félelmet jelenti. Ennél is erőszakosabb megnyilvánulás a rasszizmus, amely az etnocentrizmus modern, biológiai érvekkel tévesen alátámasztott formája, és fizikai tényezők alapján állít fel hierarchiát az emberek között. A kultúrák közötti megértést torzíthatja az orientalizáció jelensége is, amely az idegen kultúrát a saját, rejtett önképünk ellentéteként ragadja meg, ezáltal is felnagyítva a különbségeket.
+
+Az adatok feltárásához az antropológusok a részt vevő megfigyelés módszerét alkalmazzák, melynek során igyekeznek a vizsgált közösség mindennapi életébe bekapcsolódva a kultúra mélyrétegeit feltárni. Összességében a kulturális antropológia legfőbb feladata, hogy a világ kultúráinak megismerésével és megismertetésével csökkentse a meg nem értésből fakadó világméretű konfliktusokat.`;
+
+TEXTS[1] = `Ha a vizsgán 20 mondatban kellene összefoglalni az anyagot, a következőképpen felelnék:
+
+A kulturális antropológia legfontosabb kutatási módszere a **terepmunka**, melynek célja egy közösség kultúrájának mélyebb megértése és a társadalmi működés feltárása a természetes közegében. A klasszikus terepmunka megteremtője Bronisław Malinowski volt, aki kidolgozta a **részt vevő megfigyelés** módszerét. Ennek lényege, hogy az antropológus hosszabb időt, általában egy évet tölt az adott közösséggel, részt vesz a mindennapi tevékenységekben, és ezáltal nem csupán kívülállóként szemléli az eseményeket.
+
+A kutatás első szakasza az **előkészítés**, amely magában foglalja a téma kiválasztását, a finanszírozás biztosítását, a kutatási engedélyek megszerzését és a nyelvi előtanulmányokat. A terepre érkezés után a strukturálatlan érdeklődés fázisa következik, ahol a fő cél a jó benyomás keltése, a bizalom kiépítése és egy segítőkész, közvetítő nyelvet beszélő **kulcsadatközlő** kiválasztása. Ezt követi a strukturált vizsgálat időszaka, amelynek során az antropológus folyamatosan vezeti a **terepnaplót**, szigorúan elkülönítve az objektív információkat és a saját, szubjektív megjegyzéseit.
+
+A gyakorlati feladatok egyik legfontosabbika a **megfigyelés**, amelyet Borsányi László három szintre osztott: közvetett, feltűnést kerülő közvetlen, valamint résztvevő megfigyelésre. Az adatgyűjtés nélkülözhetetlen eszközei az **interjúk** is, amelyek lehetnek fókuszáltan strukturáltak, kötetlen nyitottak, vagy a múltbeli eseményeket és a szájhagyományt feltáró életútinterjúk. A közösség társadalmi és rokoni viszonyainak rögzítésére a kutatók szociogramot használnak, míg a helyek és tárgyak helyiek számára bíró jelentésének feltérképezésére kognitív térképet készítenek.
+
+A terepmunka során az antropológus számára komoly nehézséget jelenthet a kommunikáció torzulása, az elszigeteltség, valamint az állandó és kiküszöbölhetetlen **idegenség érzése**. A megszokott orientációs pillérek elvesztése miatt a kutatónál gyakran alakul ki **kultúrsokk**, amely honvágyban, ellenségességben vagy akár pszichoszomatikus panaszokban is megnyilvánulhat. A munkavégzés során alapvető fontosságú az **etikai szabályok** betartása, vagyis az antropológusnak tiszteletben kell tartania az egyének méltóságát, adatvédelmi jogait, és nem okozhat kárt a vizsgált közösségnek. A felgyűjtött eredményeket a kutató gyakran megbeszéli az adatközlőkkel a diszkusszió fázisában, ami kiemelten fontos az idegen kulturális dimenzióból fakadó félreértések elkerülése és tisztázása végett.
+
+Az adatok és jelenségek értelmezése során a kutatók kétféle kiegészítő látásmódot alkalmaznak, amelyeket Kenneth Lee Pike nyomán **émikus és étikus szemléletmódnak** nevezünk. Az **émikus szemlélet** a kultúra belső nézőpontja, amikor az antropológus arra törekszik, hogy úgy értse meg és mutassa be a világot, ahogyan azt a közösség tagjai a saját mentális kategóriáik szerint felfogják. Ezzel szemben az **étikus szemlélet** egy külső, objektív és elemző tudományos nézőpont, amely a társadalomtudomány fogalomhálóján és általánosításain keresztül elemzi és hasonlítja össze a jelenségeket. A modern kutatásokban ez a két nézőpont nem zárja ki, hanem áthatja egymást, egyfajta hermeneutikai kört alkotva, ahogy arra Clifford Geertz is rávilágított.
+
+Szintén Geertz nevéhez fűződik a **"sűrű leírás"** fogalma is, amely abból a megközelítésből indul ki, hogy az antropológia nem törvénykereső, hanem sokkal inkább értelmező tudomány. A sűrű leírás lényege, hogy nem elegendő pusztán magát a fizikai cselekményt rögzíteni, hanem mindig fel kell tárni a cselekvés adott helyzetét, társadalmi kontextusát és annak mélyebb, szimbolikus jelentését is. Összességében ezen gyakorlati feladatok és értelmezési keretek együttes alkalmazása, majd a hazatérés utáni szisztematikus feldolgozás teszi lehetővé, hogy a kutató valós, részletes és tudományos képet alkosson egy adott kultúráról.`;
+
+TEXTS[2] = `**A kultúra** az ember által létrehozott és tanult viselkedési minták, értékek, normák, tudások és szokások összessége, amely nem biológiailag öröklött, hanem szocializáció révén elsajátított rendszer. **E. B. Tylor** klasszikus antropológiai meghatározása szerint ez a társadalom tagjaként elsajátított összetett egész felöleli a hiedelmeket, a művészetet, a jogot és az erkölcsöt is. A kultúra **öt legfőbb jellemzője**, hogy tanult, közös, szimbólumokon alapszik, integrált és folyamatosan változik. A legfontosabb **szimbolikus dimenziója a nyelv**, amely biztosítja a tudás és az értékek nemzedékről nemzedékre történő, rugalmas átadását. A kultúrába való belenövés jórészt nem tudatos folyamatát Melville Herskovits nyomán **enkulturációnak**, míg a társadalmi normák és szabályok elsajátítását **szocializációnak** nevezzük. Ezek nélkülözhetetlenségét a társadalmon kívül, vadon nőtt gyermekek, például **Kaspar Hauser** vagy a hazai **Hany Istók** esetei is megkérdőjelezhetetlenül bizonyítják.
+
+Amikor különböző kultúrák tartósan kapcsolatba kerülnek egymással, megindul az **akkulturáció** folyamata, amely során az erőteljesebb donor kultúra hat az alárendeltre. Ezt a fontos kutatási fogalmat **John Wesley Powell** vezette be az etnológiába 1880-ban. Az akkulturáció során megfigyelhető a **devolúció**, vagyis egy kulturális minta feladása, illetve az **addíció**, amikor egy teljesen új elem gazdagítja a kultúrát. Bizonyos esetekben összetett, kevert, **szinkretikus** vallási felfogások jönnek létre, amilyenek például a technológiai megnemértésből fakadó melanéziai kargókultuszok. A folyamat része lehet a **reintegráció** is, ami a már meglévő kulturális minták új nézőpontból való átértékelését jelenti.
+
+A kultúrák és etnikumok találkozása a gyakorlatban többféle **interetnikus kapcsolatot** eredményezhet a történelem során. Ideális, sikeres kapcsolat az **integráció**, amely során a kisebbség alkalmazkodik a befogadó többséghez, de eközben részben megőrzi saját eredeti hagyományait és identitását. Ezzel szemben az **asszimiláció** a kulturális és csoportidentitás elvesztését, a domináns kultúrába való teljes, sokszor kényszerített beolvadást takarja. Az **adaptáció** során a kisebbség csupán külsőségeiben igazodik a többséghez, míg az **amalgamizáció** esetén több különböző populáció egyetlen új, közös identitású csoportban egyesül, ahogy az Amerikába bevándorlókkal történt. A beilleszkedés kudarca **elidegenedéshez** és párhuzamos társadalmak kiépüléséhez vezet, a **szegregáció** pedig a különböző csoportok kirekesztő, éles térbeli vagy intézményi elkülönítését vonja maga után. Ha az egyén hirtelen egy számára teljesen idegen kultúrába kerül, és elveszíti megszokott referenciapontjait, az komoly bizonytalanságot, úgynevezett **kultúrsokkot** okoz.
+
+Az interetnikus konfliktusok rendkívül radikális formája az államilag irányított **etnocídium**, amely egy nép kulturális értékeinek, nyelvének vagy vallásának szándékos elpusztítását jelenti. Ennél is súlyosabb a Raphael Lemkin által 1944-ben megfogalmazott **genocídium**, ami egy etnikai, vallási vagy faji csoport tudatos, teljes fizikai megsemmisítésére, azaz népirtásra irányul. Összegzésképpen elmondható, hogy a kultúra és a társadalom elválaszthatatlanok egymástól, hiszen ahogy **Ralf Linton** rávilágított, kultúra nélkül egy embercsoport nem társadalom, csupán egyének puszta halmaza.`;
+
+TEXTS[3] = `A nyelv az emberi kommunikáció legfontosabb eszköze, amely információt közöl, tudást ad át, és kiemelt szerepe van az identitás kialakításában. Bár az állatok is kommunikálnak, az emberi nyelv egyedülálló, hiszen jelei önkényesek és nyitottak, ami lehetővé teszi végtelen számú új mondat alkotását. Képesek vagyunk a kettős tagolásra, valamint a térbeli és időbeli eltolódásra is, tehát múltbeli, jövőbeli vagy akár absztrakt eseményekről is beszélhetünk, míg az állatok mindig csak egy adott aktuális ingerre reagálnak.
+
+Maga a kommunikációnk alapvetően verbális és nonverbális csatornákon zajlik. Albert Mehrabian kutatásai szerint a közléseink csupán 7%-a verbális és 38%-a vokális, a maradék 55% pedig teljesen nonverbális, ide tartozik például a testbeszéd vagy a mimika. A nonverbális jelek jelentése, például egy-egy kézmozdulat vagy gesztus, kultúránként nagyon eltérő lehet.
+
+A nyelvet mint rendszert különböző strukturális szintekre bontva is vizsgálhatjuk: a legkisebb, csak jelentésmegkülönböztető elem a fonéma, míg a legkisebb már jelentéshordozó egység a morféma. A nyelv ezen szintjeit különböző tudományágak elemzik, például a szemantika a jelentést, a pragmatika pedig a jelek kommunikációs használatát kutatja. Noam Chomsky szerint az összes emberi nyelv egy egyetemes, biológiailag veleszületett mélystruktúrával rendelkezik, amelyből felépíthető egy univerzális grammatika.
+
+Társadalmi szempontból azonban a nyelv sosem homogén: beszélhetünk területi változatokról, azaz dialektusokról, és társadalmi csoportok sajátos nyelvhasználatáról, azaz szociolektusokról is. A szociolingvisztika éppen azt vizsgálja empirikus adatokkal, hogyan függ össze egy egyén társadalmi helyzete, életkora vagy neme a beszédmódjával. Nagyon érdekes jelenség a diglosszia is, amikor egy társadalomban egy „magas”, presztízses irodalmi és egy „alacsonyabb”, hétköznapi nyelvváltozat él egymás mellett, élesen elkülönülő funkciókkal. Az is gyakran előfordul, hogy a közös nyelvet nem beszélő csoportok között kialakul egy leegyszerűsített pidzsin közvetítőnyelv, ami később, egy új generáció anyanyelvévé válva teljes értékű kreol nyelvvé fejlődhet. Fontos hangsúlyozni, hogy nyelvészeti értelemben minden nyelv egyenrangú, nincsenek „primitív” nyelvek, hiszen mindegyik tökéletesen betölti a saját közösségének kommunikációs igényeit.
+
+Az antropológiai nyelvészet legfontosabb, a kultúra és a nyelv viszonyát leíró elmélete a Sapir–Whorf-hipotézis. Edward Sapir nyelvi relativizmusa szerint a különböző nyelvek másképpen tagolják a világot, így nyelvünk szókészlete mindig a mi specifikus kulturális hangsúlyainkat tükrözi vissza. Erre nagyszerű példa, hogy az északi eszkimóknak számos külön szavuk van a hó különböző állapotaira, vagy az ausztrál pintupi nyelvben tízféle szót is használnak a számukra fontos üregekre és lyukakra. Benjamin Lee Whorf tovább radikalizálta ezt az elméletet, és megfogalmazta a nyelvi meghatározottság tételét, amely szerint a nyelv grammatikája áthághatatlan korlát, amely egyenesen determinálja a gondolkodásunkat. Ezt a hopi indiánok nyelvével próbálta igazolni, amelyből hiányzik az indoeurópai értelemben vett időfogalom és az igeidők rendszere, így ők az időt inkább eseményközpontúan és kumulatívan élik meg. A mai tudományos álláspont ezt a radikális determinizmust már elveti, de a finomított változatát teljes mértékben elfogadja: a nyelv nem határozza meg teljesen a gondolkodást, de szókészletén és szerkezetén keresztül erősen befolyásolja azt, ahogyan a világot észleljük és kategorizáljuk.`;
+
+TEXTS[4] = `A **rokonság** a tradicionális társadalmakban az emberi élet minden szféráját áthatja, és fizikai, illetve társadalmi rokonságra bontható. A társadalmi rokonságon belül megkülönböztetünk vérrokonságot, házasságon keresztüli **affinális** rokonságot, valamint **fiktív** rokonságot, mint például a keresztszülőség vagy az adoptálás. Az egyének csoportokhoz való tartozását a **leszármazási rendszerek** határozzák meg, amelyek alapvetően egyágúak vagy nem egyágúak lehetnek. A leggyakoribb az egyágú **patrilineáris** rendszer, ahol a leszármazás és az öröklés apai ágon történik, a feleség pedig patrilokálisan az apa családjához költözik. Ezzel szemben a **matrilineáris** rendszerben a származást anyai ágon tartják számon, és a legfőbb hatalmat gyakran az anya fivére, azaz a nagybácsi gyakorolja az avunkulátus intézményén keresztül. A nem egyágú rendszerek közé tartozik az **ambilineáris** forma, ahol az egyén választhat az apai vagy anyai vonal között, illetve a modern társadalmakra jellemző **bilaterális** rendszer, ahol mindkét szülő rokonsága egyformán fontos.
+
+A rokonokat különböző nagyobb csoportokba is szervezhetjük, mint a genealógiailag bizonyítható **ágazat**, a mitologikus közös őstől származtatható **klán**, a klánok szövetségéből álló **frátria**, vagy a társadalmat kettéosztó **moiety**. A rokonok megnevezésére használt terminológiai rendszerek vagy osztályozó, vagy leíró módon működnek. Míg a legegyszerűbb, hawaii rendszer csak a generációs különbségeket veszi figyelembe, addig az eszkimó rendszer bilaterális, a szudáni pedig a legdifferenciáltabb, hiszen szinte minden rokonra külön szót használ.
+
+A rokoni hálózatokon túl a hovatartozást sok esetben a házasság határozza meg, amelyet a legtöbb kultúrában az **exogámia**, azaz a csoporton kívüli kötelező párválasztás szabályoz. Ritkább esetben **endogámia** is megfigyelhető, amikor a saját társadalmi csoporton belül kötelező a házasodás, ahogy az az indiai kasztrendszerben is látható. A házasság formáit tekintve a **monogámia** egy férfi és egy nő kapcsolatát jelenti, de meglepő módon a társadalmak mindössze húsz százalékában számít ez az egyetlen elfogadott normának. A **poligámia** sokkal elterjedtebb, melynek legismertebb formája a **poligünia**, azaz a többnejűség, míg a nő többférjűségét jelentő **poliandria**, mint például a tibeti testvéri házasság, meglehetősen ritka. Speciális házassági formák is léteznek, mint a **levirátus**, amikor az özvegy az elhunyt férj fivéréhez megy hozzá, vagy a **szororátus**, amikor az özvegy férfi az elhunyt felesége nővérét veszi el.
+
+A házasságok nyomán olyan családformák jönnek létre, mint a csupán szülőkből és gyermekeikből álló **nukleáris család**, vagy a gazdaságilag együttműködő, több generációt magába foglaló kiterjesztett **nagycsalád**. A házasságkötéseket gyakran tranzakciók kísérik, melyek közül a legelterjedtebb a **menyasszonypénz**, ami a nő családját kárpótolja, és a férj jogait biztosítja a születendő gyermekek felett. További házassági csereforma a **menyasszonyszolgálat**, amikor a vőlegény a lány családjának dolgozik, vagy a nyugati kultúrából is ismert **hozomány**, amelyet a nő visz örökségként az új családba.
+
+Számos társadalomban legitimek a házasságon kívüli szexuális kapcsolatok bizonyos formái, mint a kitartott nőkkel folytatott **ágyasság**, a pirrauru nevű feleségcsere, vagy a szexuális vendégbarátság. A rokonságot és a szexualitást sokféle tiltás övezi, ezek közül a leginkább univerzális a közeli rokonok közötti szexuális kapcsolatot tiltó **incestustilalom**, amely a társadalmi rendet hivatott védeni. Végül szigorú kulturális és vallási szabályok, tabuk és olykor elzárási kötelezettségek övezik a nők menstruációját, amely jelenséghez a különböző kultúrák egyszerre társítanak tisztátalanságot és szakrális, termékenyítő erőt.`;
+
+TEXTS[5] = `1. **A gazdasági antropológia azt vizsgálja, hogy a különböző kultúrákban az emberek hogyan biztosítják a megélhetésüket**.
+2. Polányi Károly elmélete szerint a tradicionális társadalmakban a gazdaság nincs elkülönülve, hanem társadalmi, rokoni és vallási viszonyokba ágyazottan működik.
+3. Az emberi közösségek öt fő gazdasági adaptációs stratégiát alakítottak ki a környezetükhöz való alkalmazkodás során.
+4. A vadászó-gyűjtögető közösségek nomád, egyenlőségen alapuló társadalmak, ahol nincs magántulajdon és felhalmozás, Marshall Sahlins szerint pedig ők alkotják az „eredeti jóléti társadalmat”.
+5. A kertészkedő társadalmak ásóbotot vagy kapát használnak, és már képesek korlátozott felhalmozásra, míg a pásztorkodóknál az állatállomány jelenti a vagyont és a presztízst.
+6. A letelepedett földművelő társadalmak ekés, öntözéses gazdálkodással jelentős felesleget termelnek, ami már társadalmi rétegződéshez vezet.
+7. A modern ipari társadalmakat a gépesítés, a pénz- és piacgazdaság, valamint az urbanizáció jellemzi.
+8. **A javak cseréjének Polányi szerint három alapvető formája van: a reciprocitás, a redisztribúció és a piaci csere**.
+9. A reciprocitás a javak kölcsönösségi alapon történő, pénz nélküli cseréje, amelynek fő célja a társadalmi kapcsolatok megerősítése.
+10. A redisztribúció, vagyis az újraelosztás során a javakat egy központi intézmény gyűjti be, majd osztja szét a közösség tagjai között.
+11. A piaci csere a modern gazdaságok sajátja, ahol az áruk pénzben kifejezett áron, a kereslet és kínálat viszonyai alapján cserélnek gazdát.
+12. Marshall Sahlins a reciprocitásnak további három altípusát különböztette meg.
+13. Az általánosított reciprocitásnál nincs azonnali viszonzási elvárás, a kiegyenlített formánál egyenértékű és belátható időn belüli viszonzást várnak, míg a negatív reciprocitás a maximális haszonszerzésre törekszik.
+14. **Az ajándékgazdaság egy olyan sajátos csereforma, ahol az ajándékozás célja nem az anyagi haszon, hanem a társadalmi kötelezettségteremtés és a presztízsszerzés**.
+15. Marcel Mauss szerint az ajándékozás nem önkéntes, hanem a hármas kötelem – az adás, az elfogadás és a viszonzás – kötelező szabálya működteti.
+16. Mauss úgy vélte, hogy az ajándékozott tárgy hordozza az adó szellemét, a *hau*-t, ami visszakívánkozik eredeti tulajdonosához, így kényszerítve ki a viszonzást.
+17. Az ajándékgazdaság leghíresebb példája a Bronisław Malinowski által leírt melanéziai **Kula-csere**.
+18. Ebben a rituális körforgásban kagylóperecek és nyakláncok cserélnek gazdát, amelyek életre szóló szövetséget és politikai biztonságot biztosítanak a résztvevőknek.
+19. Egy másik emblematikus példa az északnyugat-amerikai indiánok **potlecs** ünnepe, amelyet többek között Franz Boas és Ruth Benedict vizsgált.
+20. A potlecs során a törzsfőnökök hatalmas mennyiségű vagyont osztanak szét vagy pusztítanak el, hogy riválisaikat felülmúlva bizonyítsák nagylelkűségüket és garantálják társadalmi státuszukat.`;
+
+TEXTS[6] = `Az antropológia szerint a test **nemcsak biológiai jelenség, hanem kulturális jelentéssel is bír**, amely kifejezi az identitást, a társadalmi státuszt és a vallási hovatartozást. A **viselet és a hajviselet** a kor, a nem és a csoporthoz tartozás alapvető jelölői. A **testfestés ideiglenes testdíszítés**, amelyet gyakran vallási, harci vagy beavatási célokra használnak. Victor Turner szerint a rituális testfestés a társadalmi struktúrákat felfüggesztő **liminális, azaz átmeneti állapot** kifejezője. A testmódosítások ezzel szemben a test struktúrájának **tartós, szándékos és visszafordíthatatlan** megváltoztatását jelentik. Arnold van Gennep elmélete alapján a maradandó testmódosítások az **átmeneti rítusok lezárását** jelentik, garantálva a státuszváltás véglegességét.
+
+A **tetoválás a bőrbe juttatott maradandó rajzolat**, amelynek három fő típusa a szúró, a hegtetoválás és a varrásos eljárás. Polinéziában a szakrális eredetű **tatau a társadalmi rangot mutatja**, míg a maori *moko* az arcra vésett egyedi azonosító és életrajz. A **japán irezumi** a bűnözők megbélyegzéséből alakult ki, de később gazdag szimbólumrendszerrel bíró művészetté vált.
+
+A világ számos részén elterjedtek az irreverzibilis **testtorzítások**, amelyek az aktuális szépségideálokhoz vagy hitvilághoz kapcsolódnak. A **koponyatorzítást** csecsemőkori kötözéssel végezték többek között a majáknál és a hunoknál, ami az elit származást és rangot jelezte. Bár az eljárás során a fejforma jelentősen megváltozott, az agy alkalmazkodott ehhez, így ez **nem okozott funkciózavart**. A burmai padaung nők **nyaknyújtása** sárgaréz gyűrűk felhelyezésével történik, amely valójában a kulcscsontot nyomja le, meghosszabbítva a nyak látszatát. Afrikai és dél-amerikai törzseknél elterjedt a **tányérajak** viselése, amely a nőknél a szépség és a magasabb menyasszonyár záloga.
+
+A férfi **körülmetélés** a világ leggyakoribb testcsonkítása, amely az iszlámban és a zsidó vallásban a szövetség, más törzseknél a férfivá avatás jele. A **női nemi szervek megcsonkítása** (FGM) elsősorban a nők szexualitásának ellenőrzését és erkölcsi tisztaságát hivatott biztosítani. Érdekesség, hogy a dogonok hite szerint a körülmetélés célja a gyermekek veleszületett, androgün **semlegesneműségének rituális korrigálása**. Balin a fogak lereszelése, azaz a **fogcsiszolás** egy olyan beavatási rítus, amellyel hitük szerint az állati ösztönöket civilizálják. Kínában a nők mobilitását is kontrolláló **lábelkötözés** (az „aranylótusz láb”) a 10. századtól terjedt el, amely erotikus fétis és gazdagsági státuszszimbólum volt. Végül a **csonkítások** közé tartozik az új-guineai dani törzs ujjcsonkolása, amely a gyász és a halott szelleme miatti félelem fizikai kifejezése.`;
+
+TEXTS[7] = `A **vallásantropológia** a vallási jelenségeket, hiedelmeket és szertartásokat elsősorban társadalmi jelenségként vizsgálja. A vallás alapvető funkciója, hogy **világmagyarázatot ad**, közösségi élményt teremt és fenntartja a társadalmi rendet. A vallásantropológia alapfogalmai közé tartozik Edward Tylor **animizmus** elmélete, amely a természetet benépesítő szellemekbe vetett hitet jelenti. Fontos fogalom még az **animatizmus**, amely a személytelen, misztikus erők (például a mana) létezését feltételezi. A **totemkultusz** esetében egy emberi közösség valamilyen természeti lénnyel, állattal vagy növénnyel hozza magát misztikus rokonságba. A **tabuk** olyan íratlan, kötelező érvényű tiltó szabályok, amelyek célja a társadalmi rend fenntartása és a szakrális szféra védelme a profántól.
+
+A vallásgyakorlat alapját a **rítusok** adják, amelyek szabályozott, ismétlődő, szimbolikus jelentéstöbblettel bíró cselekvéssorok. Arnold van Gennep az élet fordulópontjaihoz kötődő szertartásokat **átmeneti rítusoknak** nevezte, és három fázisukat különböztette meg. Ezek a fázisok az **elkülönítés**, az átmenet – más néven **liminalitás**, ami egy kétértelmű küszöbállapot –, valamint a közösségbe való **visszafogadás**. Kiemelkedőek a **beavatási rítusok**, amelyek során az ifjak testi és lelki megpróbáltatások, egy szimbolikus halál és újjászületés révén válnak a közösség teljes jogú felnőtt tagjaivá. A rítusokhoz szorosan kapcsolódnak a **mítoszok**, amelyek az ősidőkben játszódó szakrális elbeszélések, és Bronislaw Malinowski szerint élő társadalmi chartaként legitimálják az intézményeket. Ezzel szemben a **mágia** a természetben működő erők manipulációja, ahol a mágus valamilyen konkrét, materiális eredményt akar előidézni. Frazer a mágiát **szimpatikus mágiaként** határozta meg, amely két ágra oszlik: az utánozó és az érintkezési mágiára.
+
+A vallásantropológia egyik kiemelten vizsgált területe a **sámánság**, amelyben a vallási specialista, a sámán kapcsolatot teremt az emberek és a három részre osztott szellemvilág között. A **sámán legfontosabb feladata**, hogy a szellemek segítségével harmóniát teremtsen a természet, a közösség és a szellemvilág között. A sámánt mindig a szellemek választják ki, amely folyamat egy súlyos, szimbolikus feldarabolással és újjáépítéssel járó **„sámánbetegség”** formájában nyilvánul meg. A sámáni tevékenység központi eleme a **révülés vagy eksztázis**, ami egy saját akaratból előidézett és mindvégig kontrollált módosult tudatállapot. Ebben a révült állapotban a sámán szellemléleknek is nevezett szabadlelke **elhagyja a testet**, hogy a felső vagy az alsó világba utazzon. A sámán **főbb gyakorlati feladatai** közé tartozik a gyógyítás, a jóslás, a halottak kísérése és a közösségi problémák kezelése. Munkája során a legfontosabb eszköze a saját szellemmel rendelkező **sámándob**, amely mágikus „hátasállatként” segíti őt az utazásban és a transzállapot elérésében.`;
+
+function esc(s){
+  return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+}
+function render(md){
+  return md.split(/\n+/).filter(l=>l.trim()).map(line=>{
+    let h = esc(line.trim());
+    h = h.replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>");
+    h = h.replace(/\*(.+?)\*/g,"<em>$1</em>");
+    return "<p>"+h+"</p>";
+  }).join("");
+}
+
+const keysEl = document.getElementById("keys");
+const titleEl = document.getElementById("title");
+const contentEl = document.getElementById("content");
+let current = -1;
+
+TITLES.forEach((t,i)=>{
+  const b = document.createElement("button");
+  b.innerHTML = "<b>"+(i+1)+"</b>"+t;
+  b.title = t;
+  b.dataset.i = i;
+  b.addEventListener("click",()=>show(i));
+  keysEl.appendChild(b);
+});
+
+function show(i){
+  if(i<0||i>=TEXTS.length) return;
+  current = i;
+  titleEl.textContent = (i+1)+". "+TITLES[i];
+  contentEl.innerHTML = render(TEXTS[i]);
+  [...keysEl.children].forEach((b,bi)=>b.classList.toggle("active",bi===i));
+  window.scrollTo(0,0);
+}
+
+document.addEventListener("keydown",e=>{
+  if(e.key>="1"&&e.key<="8"){ show(+e.key-1); return; }
+  if(e.key==="ArrowRight"){ show(current<0?0:Math.min(current+1,7)); return; }
+  if(e.key==="ArrowLeft"){ show(current<=0?0:current-1); return; }
+});
+</script>
+</body>
+</html>
